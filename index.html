@@ -11,85 +11,97 @@
   html, body {
     height: 100%; width: 100%;
     background: #0a0e18;
-    background: -webkit-radial-gradient(50% 20%, circle, #17233f 0%, #0a0e18 75%);
+    background: -webkit-radial-gradient(50% 18%, circle, #17233f 0%, #0a0e18 75%);
     color: #eef2fb;
     font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
     overflow: hidden;
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   }
-  .screen {
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    display: -webkit-flex; display: flex;
-    -webkit-flex-direction: column; flex-direction: column;
-    padding: 3.2vmin 4vmin;
-  }
-  /* Kopfzeile */
-  .head {
-    display: -webkit-flex; display: flex;
-    -webkit-justify-content: space-between; justify-content: space-between;
-    -webkit-align-items: flex-start; align-items: flex-start;
-  }
-  .greeting { font-size: 3.4vmin; font-weight: 300; color: #9fb0d4; letter-spacing: 0.04em; }
-  .clock { font-size: 17vmin; font-weight: 200; line-height: 1.0; letter-spacing: -0.02em; }
-  .clock .sec { font-size: 6vmin; color: #6f80a8; font-weight: 300; vertical-align: top; margin-left: 0.8vmin; }
-  .date { font-size: 3.4vmin; font-weight: 300; color: #cdd6ec; margin-top: 0.4vmin; }
-  .now {
-    text-align: right;
-    display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
-  }
-  .now .nicon { font-size: 12vmin; line-height: 1; margin-right: 2.5vmin; }
-  .now .ntemp { font-size: 12vmin; font-weight: 200; line-height: 1; }
-  .now .nmeta { text-align: left; margin-left: 2vmin; }
-  .now .ndesc { font-size: 3vmin; color: #cdd6ec; }
-  .now .nsub { font-size: 2.5vmin; color: #8291b6; margin-top: 0.6vmin; }
+  .screen { position: absolute; top:0; left:0; right:0; bottom:0;
+            display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column;
+            padding: 3vmin 4vmin; }
+  /* Kopf (bleibt stehen) */
+  .head { display:-webkit-flex; display:flex;
+          -webkit-justify-content:space-between; justify-content:space-between;
+          -webkit-align-items:flex-start; align-items:flex-start;
+          padding-bottom: 2vmin; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .greeting { font-size:3.2vmin; font-weight:300; color:#9fb0d4; letter-spacing:0.04em; }
+  .clock { font-size:15vmin; font-weight:200; line-height:1.0; letter-spacing:-0.02em; }
+  .clock .sec { font-size:5vmin; color:#6f80a8; font-weight:300; vertical-align:top; margin-left:0.7vmin; }
+  .date { font-size:3.2vmin; font-weight:300; color:#cdd6ec; margin-top:0.3vmin; }
+  .now { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; }
+  .now .nicon { font-size:10vmin; line-height:1; margin-right:2vmin; }
+  .now .ntemp { font-size:10vmin; font-weight:200; line-height:1; }
+  .now .nmeta { text-align:left; margin-left:1.8vmin; }
+  .now .ndesc { font-size:2.8vmin; color:#cdd6ec; }
+  .now .nsub { font-size:2.3vmin; color:#8291b6; margin-top:0.5vmin; }
 
-  /* Stundenleiste */
-  .hours {
-    margin-top: auto;
-    display: -webkit-flex; display: flex;
-    -webkit-justify-content: space-between; justify-content: space-between;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 3vmin; padding: 2vmin 1vmin;
-  }
-  .hour { text-align: center; -webkit-flex: 1; flex: 1; }
-  .hour .ht { font-size: 2.3vmin; color: #8291b6; }
-  .hour .hi { font-size: 5vmin; line-height: 1.1; }
-  .hour .hd { font-size: 2.8vmin; color: #eef2fb; }
+  /* Buehne fuer die rotierenden Ansichten */
+  .stage { -webkit-flex:1; flex:1; position:relative; }
+  #view { position:absolute; top:0; left:0; right:0; bottom:0;
+          display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column;
+          -webkit-justify-content:center; justify-content:center;
+          padding: 2.5vmin 0;
+          -webkit-transition: opacity 0.5s ease; transition: opacity 0.5s ease; opacity:1; }
+  #view.fade { opacity:0; }
+  .vtitle { font-size:2.4vmin; color:#8291b6; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2.2vmin; }
 
-  /* Untere Kacheln */
-  .tiles {
-    margin-top: 2.5vmin;
-    display: -webkit-flex; display: flex;
-    -webkit-justify-content: space-between; justify-content: space-between;
-  }
-  .tile {
-    -webkit-flex: 1; flex: 1;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 3vmin; padding: 2.2vmin 2.6vmin; margin-right: 2.5vmin;
-  }
-  .tile:last-child { margin-right: 0; }
-  .tlabel { font-size: 2.3vmin; color: #8291b6; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.4vmin; }
-  .drow { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
-          -webkit-justify-content: space-between; justify-content: space-between; margin: 0.6vmin 0; }
-  .drow .dday { font-size: 2.8vmin; color: #cdd6ec; width: 32%; }
-  .drow .dic { font-size: 3.4vmin; width: 20%; text-align: center; }
-  .drow .dhl { font-size: 2.8vmin; color: #eef2fb; width: 40%; text-align: right; }
-  .drow .dhl .lo { color: #7f8fb5; }
-  .sun { font-size: 3.6vmin; }
-  .sun .srow { margin: 1vmin 0; }
-  .sun .st { color: #cdd6ec; }
-  .cd .cbig { font-size: 7vmin; font-weight: 200; line-height: 1; }
-  .cd .cwhat { font-size: 2.6vmin; color: #aebadd; margin-top: 1vmin; }
+  /* Wetter-Ansicht */
+  .hours { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between;
+           background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+           border-radius:3vmin; padding:2vmin 1vmin; }
+  .hour { text-align:center; -webkit-flex:1; flex:1; }
+  .hour .ht { font-size:2.2vmin; color:#8291b6; }
+  .hour .hi { font-size:4.6vmin; line-height:1.2; }
+  .hour .hd { font-size:2.7vmin; }
+  .days { margin-top:2.5vmin; }
+  .drow { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center;
+          -webkit-justify-content:space-between; justify-content:space-between; padding:1vmin 2vmin; }
+  .drow .dday { font-size:3vmin; color:#cdd6ec; width:40%; }
+  .drow .dic { font-size:4vmin; width:20%; text-align:center; }
+  .drow .dhl { font-size:3vmin; width:40%; text-align:right; }
+  .drow .dhl .lo { color:#7f8fb5; }
 
-  .foot {
-    position: absolute; bottom: 1.4vmin; right: 2.5vmin;
-    font-size: 2.1vmin; color: #4e5c80;
-  }
-  .dot { display: inline-block; width: 1.1vmin; height: 1.1vmin; border-radius: 50%;
-         background: #3ddc84; margin-right: 0.8vmin; vertical-align: middle; }
-  .dot.err { background: #d9534f; }
+  /* Sonne & Mond */
+  .sm { display:-webkit-flex; display:flex; -webkit-justify-content:space-around; justify-content:space-around;
+        -webkit-align-items:center; align-items:center; text-align:center; }
+  .sm .cell .big { font-size:11vmin; line-height:1; }
+  .sm .cell .lab { font-size:2.6vmin; color:#8291b6; margin-top:1vmin; }
+  .sm .cell .val { font-size:4.4vmin; margin-top:0.4vmin; }
+
+  /* Kalender */
+  .cal { width:100%; max-width:120vmin; margin:0 auto; }
+  .calgrid { display:-webkit-flex; display:flex; -webkit-flex-wrap:wrap; flex-wrap:wrap; }
+  .calcell { width:14.28%; text-align:center; padding:1.1vmin 0; font-size:3vmin; }
+  .calhead { color:#8291b6; font-size:2.4vmin; }
+  .calcell.today { }
+  .calcell.today span { background:#3d6fe0; color:#fff; border-radius:50%;
+                        display:inline-block; width:5.4vmin; height:5.4vmin; line-height:5.4vmin; }
+  .calcell.empty { color:transparent; }
+
+  /* Countdown */
+  .cds { display:-webkit-flex; display:flex; -webkit-justify-content:space-around; justify-content:space-around;
+         -webkit-align-items:center; align-items:center; }
+  .cdbox { text-align:center; }
+  .cdbox .n { font-size:11vmin; font-weight:200; line-height:1; }
+  .cdbox .u { font-size:3vmin; color:#8291b6; }
+  .cdbox .w { font-size:3.2vmin; color:#cdd6ec; margin-top:1.2vmin; }
+
+  /* Zitat */
+  .quote { text-align:center; padding:0 6vmin; }
+  .quote .q { font-size:5vmin; font-weight:300; line-height:1.35; }
+  .quote .a { font-size:3vmin; color:#8291b6; margin-top:3vmin; }
+
+  .footbar { display:-webkit-flex; display:flex; -webkit-justify-content:space-between; justify-content:space-between;
+             -webkit-align-items:center; align-items:center; padding-top:1.2vmin; }
+  .dots { }
+  .pd { display:inline-block; width:1.6vmin; height:1.6vmin; border-radius:50%;
+        background:rgba(255,255,255,0.18); margin-right:1.4vmin; }
+  .pd.on { background:#9fb0d4; }
+  .status { font-size:2.1vmin; color:#4e5c80; }
+  .status .dot { display:inline-block; width:1.1vmin; height:1.1vmin; border-radius:50%;
+                 background:#3ddc84; margin-right:0.7vmin; }
+  .status .dot.err { background:#d9534f; }
 </style>
 </head>
 <body>
@@ -110,176 +122,218 @@
       </div>
     </div>
 
-    <div class="hours" id="hours"></div>
+    <div class="stage"><div id="view"></div></div>
 
-    <div class="tiles">
-      <div class="tile">
-        <div class="tlabel">3 Tage</div>
-        <div id="daily"></div>
-      </div>
-      <div class="tile sun">
-        <div class="tlabel">Sonne</div>
-        <div class="srow">&#9728;&#65039; Auf <span class="st" id="sunrise">--:--</span></div>
-        <div class="srow">&#127769; Unter <span class="st" id="sunset">--:--</span></div>
-      </div>
-      <div class="tile cd">
-        <div class="tlabel" id="cdlabel">Countdown</div>
-        <div class="cbig" id="cdbig">--</div>
-        <div class="cwhat" id="cdwhat">&nbsp;</div>
-      </div>
+    <div class="footbar">
+      <div class="dots" id="dots"></div>
+      <div class="status"><span class="dot" id="dot"></span><span id="status">Starte&hellip;</span></div>
     </div>
   </div>
-  <div class="foot"><span class="dot" id="dot"></span><span id="status">Starte&hellip;</span></div>
 
 <script>
-/* ============ Einstellungen ============ */
+/* ================= Einstellungen ================= */
 var CITY = "Berlin";
 var TIMEZONE = "Europe/Berlin";
-var COUNTDOWN_LABEL = "Silvester";
-var COUNTDOWN_DATE  = "2027-01-01T00:00:00";  /* Zieldatum */
-/* ======================================= */
+var VIEW_SECONDS = 30;           /* wie lange jede Ansicht sichtbar ist */
+
+/* Deine Countdowns (beliebig viele; Datum als "JJJJ-MM-TT") */
+var COUNTDOWNS = [
+  { label: "Silvester", date: "2027-01-01" }
+];
+
+/* Zitate (wechseln taeglich) */
+var QUOTES = [
+  ["Der Weg ist das Ziel.", "Konfuzius"],
+  ["Wer k\u00E4mpft, kann verlieren. Wer nicht k\u00E4mpft, hat schon verloren.", "Bertolt Brecht"],
+  ["Gl\u00FCck ist kein Ziel, sondern eine Art zu reisen.", "unbekannt"],
+  ["Man sieht nur mit dem Herzen gut.", "Antoine de Saint-Exup\u00E9ry"],
+  ["Jede gro\u00DFe Reise beginnt mit einem ersten Schritt.", "Laozi"],
+  ["Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.", "Seneca"],
+  ["Das Leben ist das, was passiert, w\u00E4hrend du andere Pl\u00E4ne machst.", "John Lennon"]
+];
+/* ================================================= */
 
 var TAGE   = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 var TAGE_K = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 var MONATE = ["Januar","Februar","Maerz","April","Mai","Juni","Juli","August",
               "September","Oktober","November","Dezember"];
-var latlon = null;
+var WDH    = ["Mo","Di","Mi","Do","Fr","Sa","So"];
 
-function pad(n){ return (n < 10 ? "0" : "") + n; }
+var latlon = null, wx = null;
+var views = ["weather","sunmoon","calendar","countdown","quote"];
+var vIndex = 0;
+
+function pad(n){ return (n<10?"0":"")+n; }
+function el(id){ return document.getElementById(id); }
 
 function wInfo(code){
-  var m = {
-    0:["\u2600\uFE0F","Klar"],1:["\uD83C\uDF24\uFE0F","\u00DCberw. klar"],
-    2:["\u26C5","Teils bew\u00F6lkt"],3:["\u2601\uFE0F","Bew\u00F6lkt"],
-    45:["\uD83C\uDF2B\uFE0F","Nebel"],48:["\uD83C\uDF2B\uFE0F","Nebel"],
+  var m={0:["\u2600\uFE0F","Klar"],1:["\uD83C\uDF24\uFE0F","\u00DCberw. klar"],2:["\u26C5","Teils bew\u00F6lkt"],
+    3:["\u2601\uFE0F","Bew\u00F6lkt"],45:["\uD83C\uDF2B\uFE0F","Nebel"],48:["\uD83C\uDF2B\uFE0F","Nebel"],
     51:["\uD83C\uDF26\uFE0F","Nieseln"],53:["\uD83C\uDF26\uFE0F","Nieseln"],55:["\uD83C\uDF26\uFE0F","Nieseln"],
     61:["\uD83C\uDF27\uFE0F","Regen"],63:["\uD83C\uDF27\uFE0F","Regen"],65:["\uD83C\uDF27\uFE0F","Starker Regen"],
     66:["\uD83C\uDF27\uFE0F","Eisregen"],67:["\uD83C\uDF27\uFE0F","Eisregen"],
     71:["\uD83C\uDF28\uFE0F","Schnee"],73:["\uD83C\uDF28\uFE0F","Schnee"],75:["\uD83C\uDF28\uFE0F","Starker Schnee"],
-    77:["\uD83C\uDF28\uFE0F","Schneegriesel"],
-    80:["\uD83C\uDF26\uFE0F","Schauer"],81:["\uD83C\uDF26\uFE0F","Schauer"],82:["\u26C8\uFE0F","Heftige Schauer"],
-    85:["\uD83C\uDF28\uFE0F","Schneeschauer"],86:["\uD83C\uDF28\uFE0F","Schneeschauer"],
-    95:["\u26C8\uFE0F","Gewitter"],96:["\u26C8\uFE0F","Gewitter"],99:["\u26C8\uFE0F","Gewitter"]
-  };
-  return m[code] || ["\uD83C\uDF21\uFE0F",""];
+    77:["\uD83C\uDF28\uFE0F","Schneegriesel"],80:["\uD83C\uDF26\uFE0F","Schauer"],81:["\uD83C\uDF26\uFE0F","Schauer"],
+    82:["\u26C8\uFE0F","Heftige Schauer"],85:["\uD83C\uDF28\uFE0F","Schneeschauer"],86:["\uD83C\uDF28\uFE0F","Schneeschauer"],
+    95:["\u26C8\uFE0F","Gewitter"],96:["\u26C8\uFE0F","Gewitter"],99:["\u26C8\uFE0F","Gewitter"]};
+  return m[code]||["\uD83C\uDF21\uFE0F",""];
 }
 
 function tick(){
-  var d = new Date(), h = d.getHours();
-  document.getElementById("time").innerHTML = pad(h) + ":" + pad(d.getMinutes());
-  document.getElementById("sec").innerHTML = pad(d.getSeconds());
-  document.getElementById("date").innerHTML =
-    TAGE[d.getDay()] + ", " + d.getDate() + ". " + MONATE[d.getMonth()] + " " + d.getFullYear();
-  var g;
-  if (h < 5) g = "Gute Nacht"; else if (h < 11) g = "Guten Morgen";
-  else if (h < 18) g = "Guten Tag"; else g = "Guten Abend";
-  document.getElementById("greeting").innerHTML = g;
-  updateCountdown();
+  var d=new Date(), h=d.getHours();
+  el("time").innerHTML = pad(h)+":"+pad(d.getMinutes());
+  el("sec").innerHTML = pad(d.getSeconds());
+  el("date").innerHTML = TAGE[d.getDay()]+", "+d.getDate()+". "+MONATE[d.getMonth()]+" "+d.getFullYear();
+  var g; if(h<5)g="Gute Nacht"; else if(h<11)g="Guten Morgen"; else if(h<18)g="Guten Tag"; else g="Guten Abend";
+  el("greeting").innerHTML=g;
 }
 
-function updateCountdown(){
-  /* COUNTDOWN_DATE als lokale Zeit interpretieren (ES5-sicher) */
-  var p = COUNTDOWN_DATE.replace("T","-").replace(/:/g,"-").split("-");
-  var target = new Date(p[0], (p[1]-1), p[2], p[3]||0, p[4]||0, p[5]||0);
-  var diff = target.getTime() - (new Date()).getTime();
-  var el = document.getElementById("cdbig"), wh = document.getElementById("cdwhat");
-  document.getElementById("cdlabel").innerHTML = "Countdown";
-  if (diff <= 0){ el.innerHTML = "\uD83C\uDF89"; wh.innerHTML = COUNTDOWN_LABEL + " ist da!"; return; }
-  var days = Math.floor(diff / 86400000);
-  var hrs  = Math.floor((diff % 86400000) / 3600000);
-  if (days >= 1){ el.innerHTML = days + (days===1?" Tag":" Tage"); wh.innerHTML = "bis " + COUNTDOWN_LABEL; }
-  else { var mins = Math.floor((diff % 3600000)/60000); el.innerHTML = hrs + "h " + pad(mins) + "m"; wh.innerHTML = "bis " + COUNTDOWN_LABEL; }
-}
-
-function setStatus(t, cls){
-  document.getElementById("status").innerHTML = t;
-  document.getElementById("dot").className = "dot" + (cls ? " " + cls : "");
-}
-
+/* ---- Datenabruf ---- */
 function getJSON(url, ok, err){
-  var x = new XMLHttpRequest();
-  x.open("GET", url, true);
-  x.onreadystatechange = function(){
-    if (x.readyState !== 4) return;
-    if (x.status === 200){ try { ok(JSON.parse(x.responseText)); } catch(e){ err(); } } else { err(); }
-  };
-  x.onerror = err; x.send();
+  var x=new XMLHttpRequest(); x.open("GET",url,true);
+  x.onreadystatechange=function(){ if(x.readyState!==4)return;
+    if(x.status===200){ try{ok(JSON.parse(x.responseText));}catch(e){err();} } else { err(); } };
+  x.onerror=err; x.send();
 }
-
-function renderNow(c){
-  var info = wInfo(c.weather_code);
-  document.getElementById("nicon").innerHTML = info[0];
-  document.getElementById("ntemp").innerHTML = Math.round(c.temperature_2m) + "\u00B0";
-  document.getElementById("ndesc").innerHTML = info[1];
-  document.getElementById("nsub").innerHTML =
-    "Gef\u00FChlt " + Math.round(c.apparent_temperature) + "\u00B0 \u00B7 Wind " + Math.round(c.wind_speed_10m) + " km/h";
-  document.getElementById("nowbox").style.visibility = "visible";
-}
-
-function renderHours(hourly, currentTime){
-  var start = 0, i;
-  var key = currentTime ? currentTime.substring(0,13) : "";
-  for (i = 0; i < hourly.time.length; i++){
-    if (hourly.time[i].substring(0,13) === key){ start = i; break; }
-  }
-  var html = "";
-  for (i = start; i < start + 8 && i < hourly.time.length; i++){
-    var hh = hourly.time[i].substring(11,13);
-    var info = wInfo(hourly.weather_code[i]);
-    html += '<div class="hour"><div class="ht">' + hh + ' Uhr</div><div class="hi">' +
-            info[0] + '</div><div class="hd">' + Math.round(hourly.temperature_2m[i]) + '\u00B0</div></div>';
-  }
-  document.getElementById("hours").innerHTML = html;
-}
-
-function renderDaily(daily){
-  var html = "", i;
-  for (i = 0; i < daily.time.length && i < 3; i++){
-    var p = daily.time[i].split("-");
-    var dObj = new Date(p[0], p[1]-1, p[2]);
-    var label = (i === 0) ? "Heute" : TAGE_K[dObj.getDay()];
-    var info = wInfo(daily.weather_code[i]);
-    html += '<div class="drow"><span class="dday">' + label + '</span><span class="dic">' +
-            info[0] + '</span><span class="dhl">' + Math.round(daily.temperature_2m_max[i]) +
-            '\u00B0 <span class="lo">' + Math.round(daily.temperature_2m_min[i]) + '\u00B0</span></span></div>';
-  }
-  document.getElementById("daily").innerHTML = html;
-  document.getElementById("sunrise").innerHTML = daily.sunrise[0].substring(11,16);
-  document.getElementById("sunset").innerHTML = daily.sunset[0].substring(11,16);
-}
-
 function loadForecast(){
-  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + latlon.lat +
-    "&longitude=" + latlon.lon +
-    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m" +
-    "&hourly=temperature_2m,weather_code" +
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset" +
-    "&timezone=" + encodeURIComponent(TIMEZONE) + "&forecast_days=3";
-  getJSON(url, function(j){
-    renderNow(j.current);
-    renderHours(j.hourly, j.current.time);
-    renderDaily(j.daily);
-    var now = new Date();
-    setStatus(latlon.name + " \u00B7 " + pad(now.getHours()) + ":" + pad(now.getMinutes()), "");
-  }, function(){ setStatus("Wetter nicht erreichbar", "err"); });
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+latlon.lat+"&longitude="+latlon.lon+
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m"+
+    "&hourly=temperature_2m,weather_code"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset"+
+    "&timezone="+encodeURIComponent(TIMEZONE)+"&forecast_days=3";
+  getJSON(url,function(j){ wx=j; renderNow(); if(views[vIndex]==="weather"||views[vIndex]==="sunmoon")drawView();
+    var n=new Date(); setStatus(latlon.name+" \u00B7 "+pad(n.getHours())+":"+pad(n.getMinutes()),""); },
+    function(){ setStatus("Wetter nicht erreichbar","err"); });
 }
-
 function loadWeather(){
-  if (latlon){ loadForecast(); return; }
-  var g = "https://geocoding-api.open-meteo.com/v1/search?name=" +
-          encodeURIComponent(CITY) + "&count=1&language=de&format=json";
-  getJSON(g, function(j){
-    var r = (j.results || [])[0];
-    if (!r){ setStatus("Stadt nicht gefunden: " + CITY, "err"); return; }
-    latlon = { lat: r.latitude, lon: r.longitude, name: r.name };
-    loadForecast();
-  }, function(){ setStatus("Wetter nicht erreichbar", "err"); });
+  if(latlon){ loadForecast(); return; }
+  var g="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(CITY)+"&count=1&language=de&format=json";
+  getJSON(g,function(j){ var r=(j.results||[])[0];
+    if(!r){ setStatus("Stadt nicht gefunden: "+CITY,"err"); return; }
+    latlon={lat:r.latitude,lon:r.longitude,name:r.name}; loadForecast(); },
+    function(){ setStatus("Wetter nicht erreichbar","err"); });
+}
+function renderNow(){
+  if(!wx)return; var c=wx.current, info=wInfo(c.weather_code);
+  el("nicon").innerHTML=info[0]; el("ntemp").innerHTML=Math.round(c.temperature_2m)+"\u00B0";
+  el("ndesc").innerHTML=info[1];
+  el("nsub").innerHTML="Gef\u00FChlt "+Math.round(c.apparent_temperature)+"\u00B0 \u00B7 Wind "+Math.round(c.wind_speed_10m)+" km/h";
+  el("nowbox").style.visibility="visible";
+}
+function setStatus(t,cls){ el("status").innerHTML=t; el("dot").className="dot"+(cls?" "+cls:""); }
+
+/* ---- Ansichten ---- */
+function viewWeather(){
+  if(!wx) return '<div class="vtitle">Wetter</div><div style="text-align:center;color:#8291b6;font-size:3vmin;">lädt…</div>';
+  var hourly=wx.hourly, cur=wx.current, key=cur.time.substring(0,13), start=0, i;
+  for(i=0;i<hourly.time.length;i++){ if(hourly.time[i].substring(0,13)===key){start=i;break;} }
+  var hs="";
+  for(i=start;i<start+8&&i<hourly.time.length;i++){
+    var inf=wInfo(hourly.weather_code[i]);
+    hs+='<div class="hour"><div class="ht">'+hourly.time[i].substring(11,13)+' Uhr</div><div class="hi">'+
+        inf[0]+'</div><div class="hd">'+Math.round(hourly.temperature_2m[i])+'\u00B0</div></div>';
+  }
+  var d=wx.daily, ds="";
+  for(i=0;i<d.time.length&&i<3;i++){
+    var p=d.time[i].split("-"), o=new Date(p[0],p[1]-1,p[2]);
+    var lab=(i===0)?"Heute":TAGE[o.getDay()];
+    var inf2=wInfo(d.weather_code[i]);
+    ds+='<div class="drow"><span class="dday">'+lab+'</span><span class="dic">'+inf2[0]+
+        '</span><span class="dhl">'+Math.round(d.temperature_2m_max[i])+'\u00B0 <span class="lo">'+
+        Math.round(d.temperature_2m_min[i])+'\u00B0</span></span></div>';
+  }
+  return '<div class="vtitle">Wetter</div><div class="hours">'+hs+'</div><div class="days">'+ds+'</div>';
 }
 
-tick();
-setInterval(tick, 1000);
-loadWeather();
-setInterval(loadWeather, 10 * 60 * 1000);
+function moonPhase(date){
+  var lp=2551442.8, newMoon=new Date(2000,0,6,18,14,0).getTime()/1000, now=date.getTime()/1000;
+  var ph=((now-newMoon)%lp)/lp; if(ph<0)ph+=1;
+  var idx=Math.floor(ph*8+0.5)%8;
+  var names=[["\uD83C\uDF11","Neumond"],["\uD83C\uDF12","zun. Sichel"],["\uD83C\uDF13","erstes Viertel"],
+    ["\uD83C\uDF14","zun. Mond"],["\uD83C\uDF15","Vollmond"],["\uD83C\uDF16","abn. Mond"],
+    ["\uD83C\uDF17","letztes Viertel"],["\uD83C\uDF18","abn. Sichel"]];
+  return names[idx];
+}
+function viewSunMoon(){
+  if(!wx) return '<div class="vtitle">Sonne &amp; Mond</div><div style="text-align:center;color:#8291b6;font-size:3vmin;">lädt…</div>';
+  var sr=wx.daily.sunrise[0].substring(11,16), ss=wx.daily.sunset[0].substring(11,16);
+  var a=sr.split(":"), b=ss.split(":");
+  var mins=(b[0]*60+ +b[1])-(a[0]*60+ +a[1]); if(mins<0)mins+=1440;
+  var len=Math.floor(mins/60)+"h "+pad(mins%60)+"m";
+  var mp=moonPhase(new Date());
+  return '<div class="vtitle">Sonne &amp; Mond</div><div class="sm">'+
+    '<div class="cell"><div class="big">\u2600\uFE0F</div><div class="lab">Aufgang</div><div class="val">'+sr+'</div></div>'+
+    '<div class="cell"><div class="big">\uD83C\uDF07</div><div class="lab">Untergang</div><div class="val">'+ss+'</div></div>'+
+    '<div class="cell"><div class="big" style="font-size:7vmin;">\u23F3</div><div class="lab">Tagesl\u00E4nge</div><div class="val">'+len+'</div></div>'+
+    '<div class="cell"><div class="big">'+mp[0]+'</div><div class="lab">Mond</div><div class="val" style="font-size:3.2vmin;">'+mp[1]+'</div></div>'+
+    '</div>';
+}
+
+function viewCalendar(){
+  var d=new Date(), y=d.getFullYear(), m=d.getMonth(), today=d.getDate();
+  var first=new Date(y,m,1).getDay(); var off=(first===0)?6:first-1; /* Montag-Start */
+  var dim=new Date(y,m+1,0).getDate();
+  var html='<div class="vtitle">'+MONATE[m]+' '+y+'</div><div class="cal"><div class="calgrid">';
+  var i;
+  for(i=0;i<7;i++){ html+='<div class="calcell calhead">'+WDH[i]+'</div>'; }
+  for(i=0;i<off;i++){ html+='<div class="calcell empty">.</div>'; }
+  for(i=1;i<=dim;i++){
+    var cls=(i===today)?"calcell today":"calcell";
+    html+='<div class="'+cls+'"><span>'+i+'</span></div>';
+  }
+  html+='</div></div>';
+  return html;
+}
+
+function daysUntil(dateStr){
+  var p=dateStr.split("-"); var t=new Date(p[0],p[1]-1,p[2],0,0,0);
+  var n=new Date(); var today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  return Math.round((t.getTime()-today.getTime())/86400000);
+}
+function viewCountdown(){
+  var html='<div class="vtitle">Countdown</div><div class="cds">';
+  for(var i=0;i<COUNTDOWNS.length;i++){
+    var du=daysUntil(COUNTDOWNS[i].date);
+    var big, unit;
+    if(du>0){ big=du; unit=(du===1?"Tag":"Tage"); }
+    else if(du===0){ big="\uD83C\uDF89"; unit=""; }
+    else { big=Math.abs(du); unit="Tage her"; }
+    html+='<div class="cdbox"><div class="n">'+big+'</div><div class="u">'+unit+'</div><div class="w">'+COUNTDOWNS[i].label+'</div></div>';
+  }
+  html+='</div>';
+  return html;
+}
+
+function viewQuote(){
+  var d=new Date(); var start=new Date(d.getFullYear(),0,0);
+  var doy=Math.floor((d-start)/86400000);
+  var q=QUOTES[doy % QUOTES.length];
+  return '<div class="vtitle">Zitat des Tages</div><div class="quote"><div class="q">\u201C'+q[0]+'\u201D</div><div class="a">\u2014 '+q[1]+'</div></div>';
+}
+
+function drawView(){
+  var name=views[vIndex], html;
+  if(name==="weather") html=viewWeather();
+  else if(name==="sunmoon") html=viewSunMoon();
+  else if(name==="calendar") html=viewCalendar();
+  else if(name==="countdown") html=viewCountdown();
+  else html=viewQuote();
+  el("view").innerHTML=html;
+  drawDots();
+}
+function drawDots(){
+  var h="",i; for(i=0;i<views.length;i++){ h+='<span class="pd'+(i===vIndex?" on":"")+'"></span>'; }
+  el("dots").innerHTML=h;
+}
+function rotate(){
+  var v=el("view"); v.className="fade";
+  setTimeout(function(){ vIndex=(vIndex+1)%views.length; drawView(); v.className=""; }, 450);
+}
+
+tick(); setInterval(tick,1000);
+drawView();
+loadWeather(); setInterval(loadWeather, 10*60*1000);
+setInterval(rotate, VIEW_SECONDS*1000);
 </script>
 </body>
 </html>
