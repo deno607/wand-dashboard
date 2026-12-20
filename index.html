@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Wand-Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%; width: 100%;
+    background: #0b0f1a;
+    background: -webkit-radial-gradient(50% 30%, circle, #16203a 0%, #0b0f1a 70%);
+    color: #eef2fb;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .wrap {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    display: -webkit-flex; display: flex;
+    -webkit-flex-direction: column; flex-direction: column;
+    -webkit-align-items: center; align-items: center;
+    -webkit-justify-content: center; justify-content: center;
+    text-align: center;
+    padding: 4vmin;
+  }
+  .greeting { font-size: 4.2vmin; font-weight: 300; color: #9fb0d4; letter-spacing: 0.04em; }
+  .clock { font-size: 26vmin; font-weight: 200; line-height: 1.0; letter-spacing: -0.02em; margin: 1vmin 0; }
+  .clock .sec { font-size: 9vmin; color: #6f80a8; font-weight: 300; vertical-align: top; margin-left: 1vmin; }
+  .date { font-size: 5vmin; font-weight: 300; color: #cdd6ec; }
+  .weather {
+    margin-top: 6vmin;
+    display: -webkit-flex; display: flex;
+    -webkit-align-items: center; align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4vmin;
+    padding: 3vmin 5vmin;
+  }
+  .wicon { font-size: 11vmin; line-height: 1; margin-right: 4vmin; }
+  .wtext { text-align: left; }
+  .wtemp { font-size: 9vmin; font-weight: 300; line-height: 1.0; }
+  .wdesc { font-size: 3.6vmin; color: #aebadd; margin-top: 0.5vmin; }
+  .whilo { font-size: 3.2vmin; color: #7f8fb5; margin-top: 0.5vmin; }
+  .foot {
+    position: absolute; bottom: 2.5vmin; left: 0; right: 0;
+    font-size: 2.6vmin; color: #5a688c;
+    letter-spacing: 0.03em;
+  }
+  .dot { display: inline-block; width: 1.3vmin; height: 1.3vmin; border-radius: 50%;
+         background: #3ddc84; margin-right: 1vmin; vertical-align: middle; }
+  .dot.err { background: #d9534f; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="greeting" id="greeting">&nbsp;</div>
+    <div class="clock"><span id="time">--:--</span><span class="sec" id="sec">00</span></div>
+    <div class="date" id="date">&nbsp;</div>
+    <div class="weather" id="weatherbox" style="visibility:hidden;">
+      <div class="wicon" id="wicon">·</div>
+      <div class="wtext">
+        <div class="wtemp" id="wtemp">--&deg;</div>
+        <div class="wdesc" id="wdesc">&nbsp;</div>
+        <div class="whilo" id="whilo">&nbsp;</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="dot" id="dot"></span><span id="status">Starte&hellip;</span></div>
+
+<script>
+/* ---- Einstellung: deine Stadt ---- */
+var CITY = "Berlin";
+var TIMEZONE = "Europe/Berlin";
+/* ---------------------------------- */
+
+/* Bewusst "altes" JS (ES5) fuer das Safari von 2012 */
+var TAGE = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+var MONATE = ["Januar","Februar","Maerz","April","Mai","Juni","Juli","August",
+              "September","Oktober","November","Dezember"];
+var latlon = null;
+
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+function tick(){
+  var d = new Date();
+  var h = d.getHours();
+  document.getElementById("time").innerHTML = pad(h) + ":" + pad(d.getMinutes());
+  document.getElementById("sec").innerHTML = pad(d.getSeconds());
+  document.getElementById("date").innerHTML =
+    TAGE[d.getDay()] + ", " + d.getDate() + ". " + MONATE[d.getMonth()] + " " + d.getFullYear();
+  var g;
+  if (h < 5)       g = "Gute Nacht";
+  else if (h < 11) g = "Guten Morgen";
+  else if (h < 18) g = "Guten Tag";
+  else             g = "Guten Abend";
+  document.getElementById("greeting").innerHTML = g;
+}
+
+function weatherInfo(code){
+  var map = {
+    0:["\u2600\uFE0F","Klar"],
+    1:["\uD83C\uDF24\uFE0F","\u00DCberwiegend klar"],
+    2:["\u26C5","Teils bew\u00F6lkt"],
+    3:["\u2601\uFE0F","Bew\u00F6lkt"],
+    45:["\uD83C\uDF2B\uFE0F","Nebel"], 48:["\uD83C\uDF2B\uFE0F","Nebel"],
+    51:["\uD83C\uDF26\uFE0F","Nieseln"], 53:["\uD83C\uDF26\uFE0F","Nieseln"], 55:["\uD83C\uDF26\uFE0F","Nieseln"],
+    61:["\uD83C\uDF27\uFE0F","Regen"], 63:["\uD83C\uDF27\uFE0F","Regen"], 65:["\uD83C\uDF27\uFE0F","Starker Regen"],
+    66:["\uD83C\uDF27\uFE0F","Gefrierender Regen"], 67:["\uD83C\uDF27\uFE0F","Gefrierender Regen"],
+    71:["\uD83C\uDF28\uFE0F","Schnee"], 73:["\uD83C\uDF28\uFE0F","Schnee"], 75:["\uD83C\uDF28\uFE0F","Starker Schnee"],
+    77:["\uD83C\uDF28\uFE0F","Schneegriesel"],
+    80:["\uD83C\uDF26\uFE0F","Schauer"], 81:["\uD83C\uDF26\uFE0F","Schauer"], 82:["\u26C8\uFE0F","Heftige Schauer"],
+    85:["\uD83C\uDF28\uFE0F","Schneeschauer"], 86:["\uD83C\uDF28\uFE0F","Schneeschauer"],
+    95:["\u26C8\uFE0F","Gewitter"], 96:["\u26C8\uFE0F","Gewitter"], 99:["\u26C8\uFE0F","Gewitter mit Hagel"]
+  };
+  return map[code] || ["\uD83C\uDF21\uFE0F",""];
+}
+
+function setStatus(text, cls){
+  document.getElementById("status").innerHTML = text;
+  document.getElementById("dot").className = "dot" + (cls ? " " + cls : "");
+}
+
+function getJSON(url, onok, onerr){
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", url, true);
+  xhr.onreadystatechange = function(){
+    if (xhr.readyState !== 4) return;
+    if (xhr.status === 200){
+      try { onok(JSON.parse(xhr.responseText)); }
+      catch(e){ onerr(); }
+    } else { onerr(); }
+  };
+  xhr.onerror = onerr;
+  xhr.send();
+}
+
+function showWeather(cur, day, cityName){
+  var info = weatherInfo(cur.weather_code);
+  document.getElementById("wicon").innerHTML = info[0];
+  document.getElementById("wtemp").innerHTML = Math.round(cur.temperature_2m) + "\u00B0";
+  document.getElementById("wdesc").innerHTML = info[1];
+  document.getElementById("whilo").innerHTML =
+    "H " + Math.round(day.temperature_2m_max[0]) + "\u00B0  \u00B7  T " + Math.round(day.temperature_2m_min[0]) + "\u00B0";
+  document.getElementById("weatherbox").style.visibility = "visible";
+  var now = new Date();
+  setStatus(cityName + " \u00B7 aktualisiert " + pad(now.getHours()) + ":" + pad(now.getMinutes()), "");
+}
+
+function loadForecast(){
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + latlon.lat +
+            "&longitude=" + latlon.lon +
+            "&current=temperature_2m,weather_code" +
+            "&daily=temperature_2m_max,temperature_2m_min" +
+            "&timezone=" + encodeURIComponent(TIMEZONE) + "&forecast_days=1";
+  getJSON(url, function(j){
+    showWeather(j.current, j.daily, latlon.name);
+  }, function(){ setStatus("Wetter nicht erreichbar", "err"); });
+}
+
+function loadWeather(){
+  if (latlon){ loadForecast(); return; }
+  var gurl = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+             encodeURIComponent(CITY) + "&count=1&language=de&format=json";
+  getJSON(gurl, function(j){
+    var r = (j.results || [])[0];
+    if (!r){ setStatus("Stadt nicht gefunden: " + CITY, "err"); return; }
+    latlon = { lat: r.latitude, lon: r.longitude, name: r.name };
+    loadForecast();
+  }, function(){ setStatus("Wetter nicht erreichbar", "err"); });
+}
+
+tick();
+setInterval(tick, 1000);
+loadWeather();
+setInterval(loadWeather, 10 * 60 * 1000);
+</script>
+</body>
+</html>
